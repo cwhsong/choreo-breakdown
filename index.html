@@ -287,13 +287,13 @@ header.title p{margin:6px 0 0;color:var(--muted);max-width:60ch}
       <button class="btn" id="set1" title="Make the current moment count 1 (1)">Set 1 here</button>
       <div class="group" role="group" aria-label="Nudge count 1">
         <button class="btn" data-nudge="-beat" title="Move count 1 one beat earlier">−beat</button>
-        <button class="btn" data-nudge="-0.02" title="Earlier by 0.02s (,)">−</button>
-        <button class="btn" data-nudge="0.02" title="Later by 0.02s (.)">+</button>
+        <button class="btn" data-nudge="-0.02" title="Earlier by 0.02s (&lt;)">−</button>
+        <button class="btn" data-nudge="0.02" title="Later by 0.02s (&gt;)">+</button>
         <button class="btn" data-nudge="beat" title="Move count 1 one beat later">+beat</button>
       </div>
       <p class="tmsg" id="tmsg">Set the tempo, then pause on the move that starts the routine and press “Set 1 here”.</p>
     </div>
-    <div class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> one count (<kbd>Shift</kbd> for the &amp;) · <kbd>↑</kbd><kbd>↓</kbd> 8-counts · <kbd>[</kbd><kbd>]</kbd> speed ±5% · <kbd>L</kbd> loop · <kbd>A</kbd><kbd>B</kbd> loop start/end · <kbd>M</kbd> mirror · <kbd>C</kbd> clicks · <kbd>T</kbd> tap · <kbd>1</kbd> set 1 · <kbd>,</kbd><kbd>.</kbd> nudge</div>
+    <div class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> one count (<kbd>Shift</kbd> for the &amp;) · <kbd>↑</kbd><kbd>↓</kbd> 8-counts · <kbd>[</kbd><kbd>]</kbd> speed ±5% · <kbd>L</kbd> loop · <kbd>A</kbd><kbd>B</kbd> loop start/end · <kbd>M</kbd> mirror · <kbd>C</kbd> clicks · <kbd>T</kbd> tap · <kbd>1</kbd> set 1 · <kbd>,</kbd><kbd>.</kbd> one frame · <kbd>&lt;</kbd><kbd>&gt;</kbd> nudge</div>
   </section>
 
   <section class="notes" aria-label="Breakdown">
@@ -605,6 +605,11 @@ header.title p{margin:6px 0 0;color:var(--muted);max-width:60ch}
     let k = Math.abs(x-n)<0.15 ? n+dir : (dir>0?Math.ceil(x):Math.floor(x));
     userSeek(st.t0+k*step+0.02);
   }
+  // , and . step one frame while paused, like YouTube. Neither source reports its frame rate, so assume 30fps.
+  function stepFrame(dir){
+    if(!dur) return; pause();
+    userSeek(T()+dir/30);
+  }
   function stepSec(dir){
     if(!dur) return;
     const i=secIndexAt(T()), j=Math.min(nSec()-1,Math.max(0,i+dir));
@@ -778,7 +783,8 @@ header.title p{margin:6px 0 0;color:var(--muted);max-width:60ch}
     else if(k==='c'||k==='C') $('clickBtn').click();
     else if(k==='t'||k==='T') tap();
     else if(k==='1') $('set1').click();
-    else if(k===','||k==='.') { if(dur) setT0(st.t0+(k==='.'?0.02:-0.02)); }
+    else if(k===','||k==='.') stepFrame(k==='.'?1:-1);
+    else if(k==='<'||k==='>') { if(dur) setT0(st.t0+(k==='>'?0.02:-0.02)); }
   });
 
   vid.addEventListener('play',()=>{ if(kind==='file') $('play').textContent='Pause'; });
