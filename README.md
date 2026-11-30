@@ -26,6 +26,7 @@ https://cwhsong.github.io/choreo-breakdown/
 | Space | Play / pause |
 | ← → | Back / forward one count (Shift for the &) |
 | ↑ ↓ | Previous / next 8-count |
+| < > | Back / forward one frame (pauses) |
 | [ ] | Speed −5% / +5% (next YouTube speed on YouTube) |
 | L | Loop on/off |
 | A / B | Set loop start / end at the current moment |
