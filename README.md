@@ -26,7 +26,7 @@ https://cwhsong.github.io/choreo-breakdown/
 | Space | Play / pause |
 | ← → | Back / forward one count (Shift for the &) |
 | ↑ ↓ | Previous / next 8-count |
-| < > | Back / forward one frame (pauses) |
+| , . | Back / forward one frame (pauses) |
 | [ ] | Speed −5% / +5% (next YouTube speed on YouTube) |
 | L | Loop on/off |
 | A / B | Set loop start / end at the current moment |
@@ -34,7 +34,7 @@ https://cwhsong.github.io/choreo-breakdown/
 | C | Count clicks on/off |
 | T | Tap tempo |
 | 1 | Set count 1 at the current moment |
-| , . | Nudge count 1 earlier / later |
+| < > | Nudge count 1 earlier / later |
 
 ## Run it locally
 
